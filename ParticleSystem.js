@@ -21,12 +21,11 @@ let direction = p5.Vector.sub(mouse, p.position);
 
 let distance = direction.mag();
 
-if (distance < 180 && distance > 0) {
+if (distance < 250 && distance > 0) {
     direction.normalize();
-    direction.mult(0.025);
+    direction.mult(0.08);
     p.applyForce(direction);
 }
-
 p.run();
 
 
