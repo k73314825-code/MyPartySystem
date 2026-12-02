@@ -38,12 +38,11 @@ class ParticleSystem {
                     b.position.y
                 );
 
-                if (d < 80) {
-                    let alpha = map(d, 0, 80, 90, 0);
+                if (d < 160) {
+    let alpha = map(d, 0, 160, 180, 0);
 
-                    stroke(220, 205, 180, alpha);
-                    strokeWeight(0.7);
-
+    stroke(220, 205, 180, alpha);
+    strokeWeight(1.2);
                     line(
                         a.position.x,
                         a.position.y,
