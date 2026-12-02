@@ -3,6 +3,7 @@ class ParticleSystem {
     constructor(position) {
         this.origin = position.copy();
         this.particles = [];
+        this.forceMode = "attract";
     }
 
     addParticle() {
@@ -23,7 +24,13 @@ let distance = direction.mag();
 
 if (distance < 250 && distance > 0) {
     direction.normalize();
-    direction.mult(0.08);
+
+    if (this.forceMode === "attract") {
+        direction.mult(0.08);
+    } else {
+        direction.mult(-0.08);
+    }
+
     p.applyForce(direction);
 }
 p.run();
