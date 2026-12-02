@@ -12,8 +12,23 @@ class ParticleSystem {
     run() {
         // 입자 움직이기
         for (let i = this.particles.length - 1; i >= 0; i--) {
-            let p = this.particles[i];
-            p.run();
+            
+let p = this.particles[i];
+
+// 마우스 위치를 향하는 힘 계산
+let mouse = createVector(mouseX, mouseY);
+let direction = p5.Vector.sub(mouse, p.position);
+
+let distance = direction.mag();
+
+if (distance < 180 && distance > 0) {
+    direction.normalize();
+    direction.mult(0.025);
+    p.applyForce(direction);
+}
+
+p.run();
+
 
             if (p.isDead()) {
                 this.particles.splice(i, 1);
