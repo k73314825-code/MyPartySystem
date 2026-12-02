@@ -31,3 +31,13 @@ function mousePressed() {
         }
     }
 }
+// 키보드로 기억 조각의 움직임 전환
+function keyPressed() {
+    if (key === 'a' || key === 'A') {
+        system.forceMode = "attract";
+    }
+
+    if (key === 'r' || key === 'R') {
+        system.forceMode = "repel";
+    }
+}
