@@ -1,9 +1,24 @@
+
 class Particle {
     constructor(position) {
-        this.acceleration = createVector(0, 0.05);
-        this.velocity = createVector(random(-1, 1), random(-1, 0));
+        // 입자의 초기 움직임
+        this.acceleration = createVector(0, 0);
+        this.velocity = createVector(
+            random(-0.4, 0.4),
+            random(-0.4, 0.4)
+        );
+
         this.position = position.copy();
+
+        // 기억 조각의 크기와 수명
+        this.size = random(5, 12);
         this.lifespan = 255;
+
+        // 천천히 떠다니는 움직임
+        this.drift = createVector(
+            random(-0.01, 0.01),
+            random(-0.01, 0.01)
+        );
     }
 
     run() {
@@ -11,55 +26,39 @@ class Particle {
         this.display();
     }
 
+    // 외부의 힘을 적용하는 함수
+    applyForce(force) {
+        this.acceleration.add(force);
+    }
+
     update() {
+        this.acceleration.add(this.drift);
+
         this.velocity.add(this.acceleration);
+        this.velocity.limit(1.2);
+
         this.position.add(this.velocity);
-        this.lifespan -= 2;
+
+        // 다음 프레임을 위해 가속도 초기화
+        this.acceleration.mult(0);
+
+        // 시간이 지날수록 서서히 사라짐
+        this.lifespan -= 0.7;
     }
 
     display() {
-        stroke(200, this.lifespan);
-        strokeWeight(2);
-        fill(127, this.lifespan);
-        ellipse(this.position.x, this.position.y, 12, 12);
+        noStroke();
+        fill(220, 205, 180, this.lifespan);
+
+        ellipse(
+            this.position.x,
+            this.position.y,
+            this.size,
+            this.size
+        );
     }
 
     isDead() {
         return this.lifespan < 0;
     }
 }
-
-
-
-// // A simple Particle class
-// let Particle = function(position) {
-//   this.acceleration = createVector(0, 0.05);
-//   this.velocity = createVector(random(-1, 1), random(-1, 0));
-//   this.position = position.copy();
-//   this.lifespan = 255;
-// };
-
-// Particle.prototype.run = function() {
-//   this.update();
-//   this.display();
-// };
-
-// // Method to update position
-// Particle.prototype.update = function(){
-//   this.velocity.add(this.acceleration);
-//   this.position.add(this.velocity);
-//   this.lifespan -= 2;
-// };
-
-// // Method to display
-// Particle.prototype.display = function() {
-//   stroke(200, this.lifespan);
-//   strokeWeight(2);
-//   fill(127, this.lifespan);
-//   ellipse(this.position.x, this.position.y, 12, 12);
-// };
-
-// // Is the particle still useful?
-// Particle.prototype.isDead = function(){
-//   return this.lifespan < 0;
-// };
