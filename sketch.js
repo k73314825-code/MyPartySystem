@@ -1,14 +1,33 @@
+
 let system;
 
 function setup() {
-  createCanvas(720, 400);
-  system = new ParticleSystem(createVector(width / 2, 50));
+    createCanvas(720, 400);
+
+    system = new ParticleSystem(
+        createVector(width / 2, 50)
+    );
 }
 
 function draw() {
-  background(51);
-  system.addParticle();
-  system.run();
+    background(25, 24, 30, 35);
 
-  console.log(system.particles.length);
+    system.addParticle();
+    system.run();
+}
+
+// 마우스를 클릭하면 새로운 기억 생성
+function mousePressed() {
+    if (
+        mouseX >= 0 &&
+        mouseX <= width &&
+        mouseY >= 0 &&
+        mouseY <= height
+    ) {
+        for (let i = 0; i < 20; i++) {
+            system.particles.push(
+                new Particle(createVector(mouseX, mouseY))
+            );
+        }
+    }
 }
