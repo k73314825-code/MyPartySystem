@@ -12,7 +12,15 @@ function setup() {
 function draw() {
     background(25, 24, 30, 35);
 
-    system.addParticle();
+    // 화면 곳곳에서 기억 조각 생성
+if (frameCount % 8 === 0) {
+    let randomPosition = createVector(
+        random(width),
+        random(height)
+    );
+
+    system.particles.push(new Particle(randomPosition));
+}
     system.run();
         // 화면에 조작 방법 표시
     fill(220, 205, 180, 180);
