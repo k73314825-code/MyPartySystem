@@ -14,6 +14,15 @@ function draw() {
 
     system.addParticle();
     system.run();
+        // 화면에 조작 방법 표시
+    fill(220, 205, 180, 180);
+    noStroke();
+    textSize(12);
+    textAlign(LEFT, TOP);
+
+    text("CLICK : Create Memory", 20, 20);
+    text("A : Attract Memories", 20, 40);
+    text("R : Scatter Memories", 20, 60);
 }
 
 // 마우스를 클릭하면 새로운 기억 생성
