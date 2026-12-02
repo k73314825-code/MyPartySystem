@@ -1,3 +1,4 @@
+
 class ParticleSystem {
     constructor(position) {
         this.origin = position.copy();
@@ -9,33 +10,48 @@ class ParticleSystem {
     }
 
     run() {
-        for (let i = this.particles.length-1; i >= 0; i--) {
+        // 입자 움직이기
+        for (let i = this.particles.length - 1; i >= 0; i--) {
             let p = this.particles[i];
             p.run();
+
             if (p.isDead()) {
-            this.particles.splice(i, 1);
+                this.particles.splice(i, 1);
+            }
+        }
+
+        // 가까운 기억 조각 연결하기
+        this.connectParticles();
+    }
+
+    connectParticles() {
+        for (let i = 0; i < this.particles.length; i++) {
+            for (let j = i + 1; j < this.particles.length; j++) {
+
+                let a = this.particles[i];
+                let b = this.particles[j];
+
+                let d = dist(
+                    a.position.x,
+                    a.position.y,
+                    b.position.x,
+                    b.position.y
+                );
+
+                if (d < 80) {
+                    let alpha = map(d, 0, 80, 90, 0);
+
+                    stroke(220, 205, 180, alpha);
+                    strokeWeight(0.7);
+
+                    line(
+                        a.position.x,
+                        a.position.y,
+                        b.position.x,
+                        b.position.y
+                    );
+                }
             }
         }
     }
-
 }
-
-
-// let ParticleSystem = function(position) {
-//   this.origin = position.copy();
-//   this.particles = [];
-// };
-
-// ParticleSystem.prototype.addParticle = function() {
-//   this.particles.push(new Particle(this.origin));
-// };
-
-// ParticleSystem.prototype.run = function() {
-//   for (let i = this.particles.length-1; i >= 0; i--) {
-//     let p = this.particles[i];
-//     p.run();
-//     if (p.isDead()) {
-//       this.particles.splice(i, 1);
-//     }
-//   }
-// };
