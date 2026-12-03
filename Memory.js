@@ -11,8 +11,10 @@ class Particle {
         this.position = position.copy();
 
         // 기억 조각의 크기와 수명
-        this.size = random(5, 12);
-        this.lifespan = 255;
+        // 기억 조각마다 다른 크기와 선명도
+this.size = random(5, 12);
+this.maxLifespan = random(150, 255);
+this.lifespan = this.maxLifespan;
 
         // 천천히 떠다니는 움직임
         this.drift = createVector(
