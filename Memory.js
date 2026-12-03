@@ -49,17 +49,25 @@ this.lifespan = this.maxLifespan;
     }
 
     display() {
-        noStroke();
-        fill(220, 205, 180, this.lifespan);
+    noStroke();
 
-        ellipse(
-            this.position.x,
-            this.position.y,
-            this.size,
-            this.size
-        );
-    }
+    let currentSize = map(
+        this.lifespan,
+        0,
+        this.maxLifespan,
+        2,
+        this.size
+    );
 
+    fill(220, 205, 180, this.lifespan);
+
+    ellipse(
+        this.position.x,
+        this.position.y,
+        currentSize,
+        currentSize
+    );
+}
     isDead() {
         return this.lifespan < 0;
     }
