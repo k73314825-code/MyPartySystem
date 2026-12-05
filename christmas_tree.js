@@ -2,6 +2,7 @@
 let snowSystem;
 let tree;
 let wind;
+let fallingSnow = [];
 
 function setup() {
   createCanvas(700, 700);
@@ -18,6 +19,16 @@ function setup() {
   // 눈송이 생성
   for (let i = 0; i < 250; i++) {
     snowSystem.addParticle();
+  }
+    // 배경에 내리는 눈 생성
+  for (let i = 0; i < 100; i++) {
+    fallingSnow.push({
+      x: random(width),
+      y: random(height),
+      speed: random(0.5, 2),
+      size: random(2, 4),
+      drift: random(-0.5, 0.5)
+    });
   }
 }
 
@@ -36,6 +47,8 @@ function draw() {
 
   // 눈송이 움직임
   snowSystem.run();
+    // 배경 눈 내림
+  drawFallingSnow();
 
   // 마우스 바람 표시
   wind.display();
@@ -173,16 +186,16 @@ class Repeller {
   repel(p) {
     let mouse = createVector(mouseX, mouseY);
     let force = p5.Vector.sub(p.pos, mouse);
-    let distance = force.mag();
+    let distToMouse = force.mag();
 
-    if (distance < 150 && distance > 0) {
-      force.normalize();
+if (distToMouse < 150 && distToMouse > 0) {
+  force.normalize();
 
-      let strength = map(distance, 0, 150, 0.5, 0);
-      force.mult(strength);
+  let strength = map(distToMouse, 0, 150, 0.5, 0);
+  force.mult(strength);
 
-      return force;
-    }
+  return force;
+}
 
     return createVector(0, 0);
   }
@@ -192,5 +205,22 @@ class Repeller {
     stroke(180, 220, 255, 50);
     strokeWeight(1);
     circle(mouseX, mouseY, 150);
+  }
+}
+// 배경에 내리는 눈
+function drawFallingSnow() {
+  noStroke();
+
+  for (let s of fallingSnow) {
+    fill(255, 230);
+    circle(s.x, s.y, s.size);
+
+    s.y += s.speed;
+    s.x += s.drift + sin(frameCount * 0.02 + s.y) * 0.3;
+
+    if (s.y > height) {
+      s.y = -10;
+      s.x = random(width);
+    }
   }
 }
