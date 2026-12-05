@@ -1,0 +1,196 @@
+
+let snowSystem;
+let tree;
+let wind;
+
+function setup() {
+  createCanvas(700, 700);
+
+  // 트리 형태를 끌어당기는 Attractor
+  tree = new Attractor();
+
+  // 마우스를 바람으로 사용하는 Repeller
+  wind = new Repeller();
+
+  // 눈송이 Particle 관리
+  snowSystem = new ParticleSystem();
+
+  // 눈송이 생성
+  for (let i = 0; i < 250; i++) {
+    snowSystem.addParticle();
+  }
+}
+
+function draw() {
+  background(10, 20, 38);
+
+  // 별
+  fill(255, 220, 120);
+  noStroke();
+  textAlign(CENTER);
+  textSize(35);
+  text("★", width / 2, 105);
+
+  // 트리의 목표 형태 표시
+  tree.display();
+
+  // 눈송이 움직임
+  snowSystem.run();
+
+  // 마우스 바람 표시
+  wind.display();
+
+  // 안내 문구
+  fill(220);
+  textSize(13);
+  text("MOVE YOUR MOUSE TO CREATE WIND", width / 2, 660);
+}
+
+// Particle System
+class ParticleSystem {
+  constructor() {
+    this.particles = [];
+  }
+
+  addParticle() {
+    let target = tree.getTarget();
+    this.particles.push(new Particle(target));
+  }
+
+  run() {
+    for (let p of this.particles) {
+      // 트리의 인력
+      let attraction = tree.attract(p);
+      p.applyForce(attraction);
+
+      // 중력
+      let gravity = createVector(0, 0.015);
+      p.applyForce(gravity);
+
+      // 마우스 바람의 반발력
+      let repulsion = wind.repel(p);
+      p.applyForce(repulsion);
+
+      // 약한 공기 저항
+      let friction = p.vel.copy();
+      friction.mult(-0.015);
+      p.applyForce(friction);
+
+      p.update();
+      p.display();
+    }
+  }
+}
+
+// Particle
+class Particle {
+  constructor(target) {
+    this.target = target.copy();
+
+    this.pos = createVector(
+      random(width),
+      random(-height, height)
+    );
+
+    this.vel = createVector(
+      random(-0.5, 0.5),
+      random(-0.5, 0.5)
+    );
+
+    this.acc = createVector(0, 0);
+    this.size = random(2, 5);
+    this.alpha = random(150, 255);
+  }
+
+  applyForce(force) {
+    this.acc.add(force);
+  }
+
+  update() {
+    this.vel.add(this.acc);
+
+    // 속도 제한
+    this.vel.limit(3);
+
+    this.pos.add(this.vel);
+    this.acc.mult(0);
+
+    // 화면 아래로 사라진 눈은 위에서 다시 생성
+    if (this.pos.y > height + 10) {
+      this.pos.y = random(-50, -10);
+      this.pos.x = random(width);
+    }
+  }
+
+  display() {
+    noStroke();
+    fill(235, 245, 255, this.alpha);
+    circle(this.pos.x, this.pos.y, this.size);
+  }
+}
+
+// Attractor : 트리 형태로 눈송이를 끌어당김
+class Attractor {
+  getTarget() {
+    // 삼각형 모양의 트리 영역
+    let y = random(180, 550);
+    let treeWidth = map(y, 180, 550, 15, 190);
+    let x = width / 2 + random(-treeWidth, treeWidth);
+
+    return createVector(x, y);
+  }
+
+  attract(p) {
+    let force = p5.Vector.sub(p.target, p.pos);
+
+    force.mult(0.025);
+    force.limit(0.15);
+
+    return force;
+  }
+
+  display() {
+    // 트리의 중심 형태를 은은하게 표시
+    noFill();
+    stroke(50, 100, 80, 70);
+    strokeWeight(1);
+
+    triangle(
+      width / 2, 150,
+      width / 2 - 190, 550,
+      width / 2 + 190, 550
+    );
+
+    // 나무 기둥
+    stroke(130, 90, 55);
+    strokeWeight(12);
+    line(width / 2, 540, width / 2, 590);
+  }
+}
+
+// Repeller : 마우스 주변에서 눈송이를 밀어냄
+class Repeller {
+  repel(p) {
+    let mouse = createVector(mouseX, mouseY);
+    let force = p5.Vector.sub(p.pos, mouse);
+    let distance = force.mag();
+
+    if (distance < 150 && distance > 0) {
+      force.normalize();
+
+      let strength = map(distance, 0, 150, 0.5, 0);
+      force.mult(strength);
+
+      return force;
+    }
+
+    return createVector(0, 0);
+  }
+
+  display() {
+    noFill();
+    stroke(180, 220, 255, 50);
+    strokeWeight(1);
+    circle(mouseX, mouseY, 150);
+  }
+}
