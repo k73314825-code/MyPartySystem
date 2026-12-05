@@ -35,12 +35,11 @@ function setup() {
 function draw() {
   background(10, 20, 38);
 
-  // 별
-  fill(255, 220, 120);
-  noStroke();
-  textAlign(CENTER);
-  textSize(35);
-  text("★", width / 2, 105);
+    // 반짝이는 별
+  drawGlowingStar();
+
+  // 크리스마스 트리 장식
+  drawOrnaments();
 
   // 트리의 목표 형태 표시
   tree.display();
@@ -207,6 +206,7 @@ if (distToMouse < 150 && distToMouse > 0) {
     circle(mouseX, mouseY, 150);
   }
 }
+
 // 배경에 내리는 눈
 function drawFallingSnow() {
   noStroke();
@@ -223,4 +223,51 @@ function drawFallingSnow() {
       s.x = random(width);
     }
   }
+}
+
+// 크리스마스 트리 장식
+function drawOrnaments() {
+  let ornaments = [
+    [350, 230], [310, 290], [390, 310],
+    [280, 370], [350, 390], [420, 400],
+    [300, 460], [380, 470], [440, 490],
+    [340, 520]
+  ];
+
+  for (let i = 0; i < ornaments.length; i++) {
+    let x = ornaments[i][0];
+    let y = ornaments[i][1];
+
+    noStroke();
+
+    if (i % 2 === 0) {
+      fill(255, 65, 75);
+    } else {
+      fill(255, 205, 75);
+    }
+
+    circle(x, y, 11);
+
+    fill(255, 255, 255, 180);
+    circle(x - 2, y - 2, 3);
+  }
+}
+
+// 반짝이는 별
+function drawGlowingStar() {
+  let glow = map(sin(frameCount * 0.08), -1, 1, 180, 255);
+
+  push();
+  translate(width / 2, 105);
+
+  noStroke();
+  fill(255, 210, 80, glow * 0.3);
+  circle(0, 0, 65);
+
+  fill(255, 225, 120, glow);
+  textAlign(CENTER, CENTER);
+  textSize(38);
+  text("★", 0, 0);
+
+  pop();
 }
